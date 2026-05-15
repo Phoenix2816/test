@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Computer Science Quiz</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background:
+        linear-gradient(180deg, #0f172a, #111827);
+      color: white;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      box-shadow:
+        0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      opacity: 0.75;
+      margin-bottom: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .top-item {
+      background: rgba(255,255,255,0.08);
+      padding: 12px 18px;
+      border-radius: 14px;
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .question-box {
+      margin-top: 10px;
+    }
+
+    .question-number {
+      color: #60a5fa;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    .question {
+      font-size: 1.3rem;
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+
+    .answers {
+      display: grid;
+      gap: 14px;
+    }
+
+    .answer-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 18px;
+      background: rgba(255,255,255,0.08);
+      color: white;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    .answer-btn:hover {
+      background: rgba(96,165,250,0.25);
+      transform: translateY(-2px);
+    }
+
+    .answer-btn.correct {
+      background: #16a34a;
+    }
+
+    .answer-btn.wrong {
+      background: #dc2626;
+    }
+
+    .bottom {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button.main-btn {
+      border: none;
+      padding: 14px 24px;
+      border-radius: 14px;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    button.main-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .result-box {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .score {
+      font-size: 4rem;
+      margin: 20px 0;
+      color: #60a5fa;
+      font-weight: bold;
+    }
+
+    .result-text {
+      font-size: 1.2rem;
+      opacity: 0.85;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      .question {
+        font-size: 1.1rem;
+      }
+
+      .answer-btn {
+        padding: 16px;
+        font-size: 0.95rem;
+      }
+
+      .score {
+        font-size: 3rem;
+      }
+
+      .card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="card" id="quizCard">
+
+      <h1>Computer Science Quiz</h1>
+
+      <div class="subtitle">
+        10 Random Questions
+      </div>
+
+      <div class="topbar">
+        <div class="top-item">
+          Question:
+          <span id="questionIndex">1</span>/10
+        </div>
+
+        <div class="top-item">
+          Score:
+          <span id="score">0</span>
+        </div>
+      </div>
+
+      <div class="question-box">
+
+        <div
+          class="question-number"
+          id="questionNumber"
+        >
+          Question 1
+        </div>
+
+        <div
+          class="question"
+          id="question"
+        ></div>
+
+        <div
+          class="answers"
+          id="answers"
+        ></div>
+
+      </div>
+
+      <div class="bottom">
+        <button
+          class="main-btn"
+          id="nextBtn"
+        >
+          Next Question
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+      // Prevent copy
+  document.addEventListener('copy', e => {
+    e.preventDefault();
+  });
+
+  // Prevent text selection
+  document.addEventListener('selectstart', e => {
+    e.preventDefault();
+  });
+
+  // Prevent right click
+  document.addEventListener('contextmenu', e => {
+    e.preventDefault();
+  });
+
+  // Prevent keyboard shortcuts
+  document.addEventListener('keydown', e => {
+    if (
+      (e.ctrlKey || e.metaKey) &&
+      (
+        e.key === 'c' ||
+        e.key === 'u' ||
+        e.key === 's' ||
+        e.key === 'a'
+      )
+    ) {
+      e.preventDefault();
+    }
+  });
+    const allQuestions = [
+      {
+        question: "What does CPU stand for?",
+        answers: [
+          "Central Processing Unit",
+          "Computer Personal Unit",
+          "Central Program Utility",
+          "Core Processing User"
+        ],
+        correct: 0
+      },
+
+      {
+        question: "Which language is primarily used for web page structure?",
+        answers: [
+          "Python",
+          "HTML",
+          "C++",
+          "Java"
+        ],
+        correct: 1
+      },
+
+      {
+        question: "What does RAM do?",
+        answers: [
+          "Stores files permanently",
+          "Runs the monitor",
+          "Temporarily stores active data",
+          "Controls the mouse"
+        ],
+        correct: 2
+      },
+
+      {
+        question: "Which company created JavaScript?",
+        answers: [
+          "Microsoft",
+          "Netscape",
+          "Apple",
+          "Google"
+        ],
+        correct: 1
+      },
+
+      {
+        question: "What does HTTP stand for?",
+        answers: [
+          "HyperText Transfer Protocol",
+          "HighText Transfer Program",
+          "Hyper Tool Transfer Protocol",
+          "Home Transfer Text Program"
+        ],
+        correct: 0
+      },
+
+      {
+        question: "Which device outputs sound?",
+        answers: [
+          "Keyboard",
+          "Monitor",
+          "Speaker",
+          "Scanner"
+        ],
+        correct: 2
+      },
+
+      {
+        question: "Which data structure uses FIFO?",
+        answers: [
+          "Stack",
+          "Queue",
+          "Tree",
+          "Graph"
+        ],
+        correct: 1
+      },
+
+      {
+        question: "What symbol is used for comments in JavaScript?",
+        answers: [
+          "//",
+          "##",
+          "<!-- -->",
+          "**"
+        ],
+        correct: 0
+      },
+
+      {
+        question: "Which one is an operating system?",
+        answers: [
+          "Intel",
+          "Google",
+          "Linux",
+          "Python"
+        ],
+        correct: 2
+      },
+
+      {
+        question: "What is phishing?",
+        answers: [
+          "A coding language",
+          "A cyberattack scam",
+          "A database system",
+          "A browser engine"
+        ],
+        correct: 1
+      },
+
+      {
+        question: "Which HTML tag creates a hyperlink?",
+        answers: [
+          "<p>",
+          "<a>",
+          "<img>",
+          "<div>"
+        ],
+        correct: 1
+      },
+
+      {
+        question: "Which protocol is secure?",
+        answers: [
+          "HTTP",
+          "FTP",
+          "HTTPS",
+          "SMTP"
+        ],
+        correct: 2
+      },
+
+      {
+        question: "What does CSS control?",
+        answers: [
+          "Server hosting",
+          "Database storage",
+          "Website styling",
+          "Internet speed"
+        ],
+        correct: 2
+      },
+
+      {
+        question: "Which one is a programming language?",
+        answers: [
+          "Chrome",
+          "Python",
+          "Windows",
+          "Intel"
+        ],
+        correct: 1
+      },
+
+      {
+        question: "What is binary made of?",
+        answers: [
+          "0 and 1",
+          "A and B",
+          "1 and 2",
+          "True and False"
+        ],
+        correct: 0
+      },
+
+      {
+        question: "What does GPU stand for?",
+        answers: [
+          "Graphic Performance Unit",
+          "Graphics Processing Unit",
+          "Gaming Power Utility",
+          "General Program Unit"
+        ],
+        correct: 1
+      },
+
+      {
+        question: "Which tag displays an image in HTML?",
+        answers: [
+          "<img>",
+          "<image>",
+          "<src>",
+          "<picture>"
+        ],
+        correct: 0
+      },
+
+      {
+        question: "What is the brain of the computer?",
+        answers: [
+          "RAM",
+          "Motherboard",
+          "CPU",
+          "GPU"
+        ],
+        correct: 2
+      },
+
+      {
+        question: "Which company developed Windows?",
+        answers: [
+          "Apple",
+          "Microsoft",
+          "IBM",
+          "Intel"
+        ],
+        correct: 1
+      },
+
+      {
+        question: "What does URL stand for?",
+        answers: [
+          "Universal Resource Locator",
+          "Uniform Resource Locator",
+          "Unified Reference Link",
+          "Universal Reference Locator"
+        ],
+        correct: 1
+      }
+    ];
+
+    function shuffle(array) {
+      return array.sort(() => Math.random() - 0.5);
+    }
+
+    const quizQuestions =
+      shuffle([...allQuestions]).slice(0, 10);
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    const questionEl =
+      document.getElementById("question");
+
+    const answersEl =
+      document.getElementById("answers");
+
+    const questionIndexEl =
+      document.getElementById("questionIndex");
+
+    const scoreEl =
+      document.getElementById("score");
+
+    const nextBtn =
+      document.getElementById("nextBtn");
+
+    const quizCard =
+      document.getElementById("quizCard");
+
+    const questionNumber =
+      document.getElementById("questionNumber");
+
+    function loadQuestion() {
+      answered = false;
+
+      nextBtn.style.display = "none";
+
+      const q = quizQuestions[currentQuestion];
+
+      questionIndexEl.textContent =
+        currentQuestion + 1;
+
+      questionNumber.textContent =
+        `Question ${currentQuestion + 1}`;
+
+      questionEl.textContent =
+        q.question;
+
+      answersEl.innerHTML = "";
+
+      q.answers.forEach((answer, index) => {
+        const button =
+          document.createElement("button");
+
+        button.classList.add("answer-btn");
+
+        button.textContent = answer;
+
+        button.onclick = () =>
+          selectAnswer(button, index);
+
+        answersEl.appendChild(button);
+      });
+    }
+
+    function selectAnswer(button, index) {
+      if (answered) return;
+
+      answered = true;
+
+      const q = quizQuestions[currentQuestion];
+
+      const buttons =
+        document.querySelectorAll(".answer-btn");
+
+      buttons.forEach(btn => {
+        btn.disabled = true;
+      });
+
+      if (index === q.correct) {
+        button.classList.add("correct");
+        score++;
+        scoreEl.textContent = score;
+      } else {
+        button.classList.add("wrong");
+
+        buttons[q.correct]
+          .classList.add("correct");
+      }
+
+      nextBtn.style.display = "block";
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentQuestion++;
+
+      if (
+        currentQuestion >= quizQuestions.length
+      ) {
+        showResults();
+      } else {
+        loadQuestion();
+      }
+    });
+
+    function showResults() {
+      let message = "";
+
+      if (score >= 9) {
+        message = "Excellent work";
+      } else if (score >= 7) {
+        message = "Great result";
+      } else if (score >= 5) {
+        message = "Good attempt";
+      } else {
+        message = "Keep practicing";
+      }
+
+      quizCard.innerHTML = `
+        <div class="result-box">
+
+          <h1>Quiz Finished</h1>
+
+          <div class="score">
+            ${score}/10
+          </div>
+
+          <div class="result-text">
+            ${message}
+          </div>
+
+          <button
+            class="main-btn"
+            onclick="location.reload()"
+          >
+            Restart Quiz
+          </button>
+
+        </div>
+      `;
+    }
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>
